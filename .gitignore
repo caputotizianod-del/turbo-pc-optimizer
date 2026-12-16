@@ -1,0 +1,15 @@
+node_modules/
+dist/
+release/
+ejecutable/
+ejecutable-v2/
+ejecutable-v3/
+*.exe
+*.lnk
+*.log
+INFORME_*.md
+QUE_HACE_REALMENTE_MI_APP.md
+.claude/
+.agents/
+.DS_Store
+Thumbs.db

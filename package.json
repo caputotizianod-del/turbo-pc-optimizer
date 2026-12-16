@@ -1,0 +1,70 @@
+{
+  "name": "turbo-pc-ultimate-game-optimizer",
+  "productName": "TURBO PC — Ultimate Game Optimizer",
+  "version": "1.0.0",
+  "description": "Optimizador gaming profesional para Windows 10 y Windows 11: Modo TURBO, Game Mode Ultra, Cazador de Pesados, Gestor de Arranque, Análisis de Disco, Salud y Papelera Segura.",
+  "main": "electron/main.js",
+  "author": "TURBO PC Labs",
+  "license": "MIT",
+  "scripts": {
+    "dev:vite": "vite",
+    "dev:electron": "wait-on tcp:5173 && cross-env NODE_ENV=development electron .",
+    "dev": "concurrently -k \"npm run dev:vite\" \"npm run dev:electron\"",
+    "build:renderer": "vite build",
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "start": "npm run build:renderer && electron .",
+    "dist": "npm run build:renderer && cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win portable",
+    "dist:dir": "npm run build:renderer && cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win --dir"
+  },
+  "build": {
+    "appId": "com.turbopc.ultimategameoptimizer",
+    "productName": "TURBO PC Optimizer",
+    "asar": true,
+    "asarUnpack": [
+      "electron/workers/**/*"
+    ],
+    "directories": {
+      "output": "ejecutable-v3"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false,
+      "requestedExecutionLevel": "asInvoker",
+      "icon": "assets/icon.ico"
+    },
+    "portable": {
+      "artifactName": "TURBO-PC-Optimizer.exe"
+    }
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "systeminformation": "^5.23.8"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "vite": "^6.0.3",
+    "wait-on": "^8.0.1"
+  }
+}
